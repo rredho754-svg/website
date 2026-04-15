@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>💖 BucinVerse | Dunia Cinta Untuk Kamu 💖</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- Background Animasi -->
+    <div class="bg-love">
+        <div class="heart-rain"></div>
+    </div>
+
+    <!-- Navigasi -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-heart"></i> BucinVerse
+        </div>
+        <div class="nav-links">
+            <button class="nav-btn active" data-tab="home">🏠 Beranda</button>
+            <button class="nav-btn" data-tab="letter">💌 Surat Cinta</button>
+            <button class="nav-btn" data-tab="game">🎮 Game Bucin</button>
+            <button class="nav-btn" data-tab="pickup">💬 Gombalan</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- ==================== TAB BERANDA ==================== -->
+        <div id="homeTab" class="tab-content active">
+            <div class="hero">
+                <div class="hero-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h1>Halo, <span id="visitorName">Sayang</span>! 💕</h1>
+                <p class="tagline">Website spesial buat kamu yang paling istimewa di dunia</p>
+                <div class="name-input">
+                    <input type="text" id="nameInput" placeholder="Masukkan namamu...">
+                    <button id="saveNameBtn"><i class="fas fa-check"></i> Simpan</button>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" data-tab="letter">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <h3>Surat Cinta</h3>
+                    <p>Baca surat spesial yang kutulis untukmu 💌</p>
+                </div>
+                <div class="feature-card" data-tab="game">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>Game Bucin</h3>
+                    <p>Main game seru dan kumpulkan poin cinta 🎮</p>
+                </div>
+                <div class="feature-card" data-tab="pickup">
+                    <i class="fas fa-comment-dots"></i>
+                    <h3>Kata Gombalan</h3>
+                    <p>Kumpulan gombalan terbaik buat kamu 💬</p>
+                </div>
+            </div>
+
+            <div class="daily-quote">
+                <i class="fas fa-quote-left"></i>
+                <p id="dailyQuote">"Setiap hari bersamamu adalah hari terindah dalam hidupku"</p>
+                <i class="fas fa-quote-right"></i>
+            </div>
+
+            <div class="counter-love">
+                <div class="counter-item">
+                    <span id="loveCount">0</span>
+                    <label>❤️ Total Cinta</label>
+                </div>
+                <div class="counter-item">
+                    <span id="gameScore">0</span>
+                    <label>🎮 Skor Game</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TAB SURAT CINTA ==================== -->
+        <div id="letterTab" class="tab-content">
+            <div class="letter-container">
+                <div class="letter-card" id="letterCard">
+                    <div class="letter-front">
+                        <i class="fas fa-envelope"></i>
+                        <h2>Klik untuk Membuka</h2>
+                        <p>💌 Surat untukmu 💌</p>
+                        <div class="seal">❤️</div>
+                    </div>
+                    <div class="letter-inside">
+                        <button class="close-letter"><i class="fas fa-times"></i></button>
+                        <h2>💖 Untuk Kamu yang Tersayang 💖</h2>
+                        <div class="letter-body" id="letterBody">
+                            <p>Sayangku,</p>
+                            <p>Dari pertama kali aku melihatmu, aku tahu bahwa kamu adalah seseorang yang spesial. Senyummu mampu menerangi hariku yang paling gelap sekalipun.</p>
+                            <p>Setiap hari bersamamu adalah anugerah yang tak ternilai. Aku bersyukur bisa mencintai seseorang sehebat dirimu.</p>
+                            <p>Terima kasih sudah menjadi bagian dari hidupku. Aku berjanji akan selalu menjagamu dan membuatmu bahagia.</p>
+                            <p class="signature">Dengan segenap cinta,<br>♥ Untukmu selamanya ♥</p>
+                        </div>
+                        <div class="letter-actions">
+                            <button id="editLetterBtn"><i class="fas fa-pen"></i> Edit Surat</button>
+                            <button id="shareLetterBtn"><i class="fas fa-share"></i> Bagikan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Music Player Sederhana (Tanpa Error) -->
+            <div class="music-player">
+                <i class="fas fa-music"></i>
+                <span>🎵 Lagu Spesial Untukmu 🎵</span>
+                <button id="playMusicBtn"><i class="fas fa-play"></i> Putar Lagu</button>
+                <audio id="loveSong" loop style="display:none;">
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+        </div>
+
+        <!-- ==================== TAB GAME BUCIN ==================== -->
+        <div id="gameTab" class="tab-content">
+            <h2 class="section-title"><i class="fas fa-gamepad"></i> Game Bucin</h2>
+            <p class="game-desc">Pilih game favoritmu dan kumpulkan poin cinta!</p>
+
+            <!-- Pilihan Game -->
+            <div class="game-selector">
+                <button class="game-select-btn active" data-game="clicker">🎯 Klik Hati</button>
+                <button class="game-select-btn" data-game="match">💕 Love Match</button>
+                <button class="game-select-btn" data-game="collector">💖 Heart Collector</button>
+            </div>
+
+            <!-- Game 1: Klik Hati -->
+            <div id="gameClicker" class="game-panel active">
+                <div class="game-stats">
+                    <div class="stat"><i class="fas fa-star"></i> Skor: <span id="gameCurrentScore">0</span></div>
+                    <div class="stat"><i class="fas fa-trophy"></i> Tertinggi: <span id="gameHighScore">0</span></div>
+                    <div class="stat"><i class="fas fa-clock"></i> Waktu: <span id="gameTimer">30</span>s</div>
+                </div>
+                <div class="game-area" id="gameArea">
+                    <div class="heart-target" id="heartTarget">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+                <button id="startGameBtn" class="game-btn"><i class="fas fa-play"></i> Mulai Game</button>
+            </div>
+
+            <!-- Game 2: Love Match (Tebak Kata) -->
+            <div id="gameMatch" class="game-panel">
+                <div class="game-stats">
+                    <div class="stat"><i class="fas fa-star"></i> Skor: <span id="matchScore">0</span></div>
+                    <div class="stat"><i class="fas fa-trophy"></i> Tertinggi: <span id="matchHighScore">0</span></div>
+                    <div class="stat"><i class="fas fa-heart"></i> Nyawa: <span id="matchLives">3</span> ❤️</div>
+                </div>
+                <div class="match-area">
+                    <div class="match-question">
+                        <p id="questionText">Loading...</p>
+                        <div class="blank-space" id="blankSpace">______</div>
+                    </div>
+                    <div class="match-options" id="matchOptions"></div>
+                </div>
+                <button id="startMatchBtn" class="game-btn"><i class="fas fa-play"></i> Mulai Love Match</button>
+                <div class="game-messages" id="matchMessages">
+                    <p>✨ Tebak kata cinta yang hilang! ✨</p>
+                </div>
+            </div>
+
+            <!-- Game 3: Heart Collector -->
+            <div id="gameCollector" class="game-panel">
+                <div class="game-stats">
+                    <div class="stat"><i class="fas fa-star"></i> Skor: <span id="collectorScore">0</span></div>
+                    <div class="stat"><i class="fas fa-trophy"></i> Tertinggi: <span id="collectorHighScore">0</span></div>
+                    <div class="stat"><i class="fas fa-clock"></i> Waktu: <span id="collectorTimer">30</span>s</div>
+                </div>
+                <div class="collector-area" id="collectorArea">
+                    <div class="collector-basket" id="collectorBasket">
+                        <i class="fas fa-hand-peace"></i>
+                        <span>Tangkap!</span>
+                    </div>
+                </div>
+                <button id="startCollectorBtn" class="game-btn"><i class="fas fa-play"></i> Mulai Heart Collector</button>
+                <div class="game-messages" id="collectorMessages">
+                    <p>✨ Gerakkan mouse ke kiri/kanan untuk menangkap hati! ✨</p>
+                </div>
+            </div>
+
+            <div class="game-messages" id="gameMessages">
+                <p>✨ Pilih game dan klik Start! ✨</p>
+            </div>
+        </div>
+
+        <!-- ==================== TAB GOMBALAN ==================== -->
+        <div id="pickupTab" class="tab-content">
+            <h2 class="section-title"><i class="fas fa-comment-dots"></i> Koleksi Gombalan Bucin</h2>
+            
+            <div class="pickup-card">
+                <div class="pickup-display">
+                    <i class="fas fa-quote-left"></i>
+                    <p id="currentPickup">"Kamu tahu nggak? Kalau kamu adalah emoji, aku akan pilih ❤️ karena kamu bikin aku berhenti scrolling."</p>
+                    <i class="fas fa-quote-right"></i>
+                </div>
+                <button id="randomPickupBtn" class="pickup-btn">
+                    <i class="fas fa-random"></i> Gombal Random
+                </button>
+                <button id="favoritePickupBtn" class="pickup-btn fav">
+                    <i class="fas fa-heart"></i> Simpan Favorit
+                </button>
+            </div>
+
+            <div class="favorite-list">
+                <h3><i class="fas fa-bookmark"></i> Gombalan Favoritmu</h3>
+                <ul id="favoriteList">
+                    <li class="empty-fav">Belum ada gombalan favorit. Klik hati untuk menyimpan!</li>
+                </ul>
+                <button id="clearFavBtn" class="clear-btn">Hapus Semua</button>
+            </div>
+
+            <div class="pickup-categories">
+                <h3><i class="fas fa-tags"></i> Kategori Gombalan</h3>
+                <div class="category-buttons">
+                    <button class="cat-btn active" data-cat="all">Semua</button>
+                    <button class="cat-btn" data-cat="romantis">Romantis</button>
+                    <button class="cat-btn" data-cat="lucu">Lucu</button>
+                    <button class="cat-btn" data-cat="cheesy">Cheesy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Dibuat dengan <i class="fas fa-heart"></i> oleh seseorang yang sangat menyayangimu</p>
+            <p class="copyright">© 2024 BucinVerse | Selamanya untukmu 💕</p>
+        </footer>
+    </div>
+
+    <!-- Modal Edit Surat -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Edit Surat Cintamu</h3>
+            <textarea id="editLetterText" rows="10" placeholder="Tulis surat cintamu disini..."></textarea>
+            <button id="saveLetterBtn">Simpan Surat</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
